@@ -1,0 +1,241 @@
+/* @theme marp-template */
+
+section {
+    background-image: url('../../src/slide_background_00AAEB.png');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #111827;
+    padding: 0px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* ============================================================
+   Top page (title slide: info / title+subtitle set / name)
+   ============================================================ */
+
+/* title page: title + subtitle set, fixed to slide center */
+.title-group {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* title page: info (event name/date), shown just above the title */
+.info-box {
+    margin: 0 0 3.5rem;
+    font-size: 1.5rem;
+    font-weight: normal;
+    color: #6b7280;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+    text-align: center;
+    color: #000000;
+    /* DEBUG: 範囲確認用。使う時はコメントを外す */
+    /* background-color: rgba(255, 0, 0, 0.15); */
+}
+
+.subtitle-box {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: normal;
+    color: #6b7280;
+    line-height: 1.8;
+    /* DEBUG: 範囲確認用。使う時はコメントを外す */
+    /* background-color: rgba(0, 255, 0, 0.15); */
+}
+
+/* title page: name, positioned with a gap below the title+subtitle set (same center anchor as .title-group) */
+.name-box {
+    position: absolute;
+    top: calc(50% + 210px);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: 2rem;
+    font-weight: normal;
+    color: #9CA3AF;
+    /* DEBUG: 範囲確認用。使う時はコメントを外す */
+    /* background-color: rgba(0, 0, 255, 0.15); */
+}
+
+/* ============================================================
+   Content page (h2 slides: page title area / page body area)
+   ============================================================ */
+
+section:has(h2) {
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow: hidden;
+    padding-bottom: 30px;
+}
+
+/* page title area */
+section:has(h2) h2 {
+    flex: 0 0 auto;
+    min-height: 4rem;
+    max-height: 4rem;
+    overflow: hidden;
+    /* DEBUG: 範囲確認用。使う時はコメントを外す */
+    /* background-color: rgba(255, 0, 0, 0.15); */
+}
+
+/* page body area */
+section:has(h2) > :not(h2) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    width: 90%;
+    align-self: center;
+    /* DEBUG: 範囲確認用。使う時はコメントを外す */
+    /* background-color: rgba(0, 0, 255, 0.15); */
+}
+
+h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    color: #111827;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   Common elements
+   ============================================================ */
+
+p {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: #6b7280;
+}
+
+ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+}
+
+li {
+    font-size: 2rem;
+    padding: 0.6rem 0;
+    color: #374151;
+}
+
+li li {
+    font-size: 1.6rem;
+    list-style-type: circle;
+}
+
+li li li {
+    font-size: 1.3rem;
+    list-style-type: square;
+}
+
+li li li li {
+    font-size: 1.1rem;
+    list-style-type: "– ";
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section::after {
+    display: none;
+}
+
+.flow-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 5rem;
+}
+
+.flow-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.flow-row.compact {
+    gap: 1rem;
+}
+
+.flow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.flow-item {
+    background: #3B82F6;
+    color: #fff;
+    padding: 1.2rem 2rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-size: 1.5rem;
+}
+
+.flow-item.sm {
+    padding: 1rem 1.5rem;
+    font-size: 1.2rem;
+}
+
+.flow-arrow,
+.flow-arrow-down {
+    font-size: 2rem;
+    color: #374151;
+    flex-shrink: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.4rem;
+    border: 1px solid #E5E7EB;
+}
+
+th {
+    background: #1E40AF;
+    color: #fff;
+    padding: 0.6rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid #E5E7EB;
+}
+
+td {
+    padding: 0.6rem 1rem;
+    border: 1px solid #E5E7EB;
+    color: #374151;
+}
+
+tr:nth-child(even) td {
+    background: #F9FAFB;
+}
+
+blockquote {
+    border-left: 3px solid #D1D5DB;
+    margin: 0.3rem 0;
+    padding: 0.1rem 0.6rem;
+    font-size: 1.8rem;
+    color: #6B7280;
+    line-height: 1.6;
+}
