@@ -1,16 +1,27 @@
 # Project Overview
-{プロジェクトの概要を記述 (例: Dotfiles management project for macOS using Nix and Home-Manager)}
+A repository for creating slides with [Marp](https://marp.app/) (Markdown Presentation Ecosystem).
+It manages a custom theme (`src/theme.css`) and a slide template (`slides/template/`).
 
 # Setup and Basic Usage
 Setup instructions and basic usage are documented in [README.md](./README.md).
 
 # Directory Structure
-{※ディレクトリ構造のドキュメントが不要な場合はこのセクションごと削除}
-See [{DIRECTORY_STRUCTURE_FILE}.md](./{DIRECTORY_STRUCTURE_FILE}.md) for details.
+- `slides/template/` — Slide template. Copy this to create a new slide deck
+  - `slides.md` — The slide deck itself
+  - `hearing.md` — Hearing sheet: usage context (speaking time, venue/occasion, audience) and purpose (message to convey)
+  - `outline.md` — Text-based outline of the slide contents, derived from `hearing.md`
+- `slides/*` — Untracked by Git except `template/` (per `.gitignore`); this is where individual slide decks live
+- `src/theme.css` — Definition of the custom theme `marp-template`
+- `src/slide_background_00AAEB.png` — Slide background image
 
-# Troubleshooting
-{※トラブルシューティングのドキュメントが不要な場合はこのセクションごと削除}
-- Setup and daily usage issues: See [{TROUBLESHOOTING_FILE}.md](./{TROUBLESHOOTING_FILE}.md)
+# Slide Creation Workflow
+**`slides/template/` must never be edited directly.** It only serves as the copy source; always
+work inside a copy under `slides/`. Follow this order:
+1. **Copy** — Before asking anything, copy the entire `slides/template` directory into `slides/`. If a final deck name isn't known yet, use a provisional name (e.g. a date-based one) and rename the directory once the topic is confirmed in step 2
+2. **Hearing** — Ask the user about the context the slides will be used in (e.g. speaking time, venue/occasion, audience) and the purpose of the deck (what message it should convey). Record the answers in the copy's `hearing.md`
+3. **Outline** — Based on `hearing.md`, draft a text-based outline of the slide contents (structure, section breakdown, key points per slide) in the copy's `outline.md` and present it to the user
+4. **Agreement** — Wait for the user to agree on the outline in `outline.md`. Revise it if requested
+5. **Creation** — Once agreed, fill in the TODO placeholders in the copy's `slides.md` based on the agreed `outline.md`
 
 # Work Rules
 1. Propose implementation plan
